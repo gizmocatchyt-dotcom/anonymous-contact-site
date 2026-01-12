@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous Contact Network</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .contact-list {
+            margin-top: 20px;
+        }
+        .contact-item {
+            background: #e9ecef;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .disclaimer {
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Anonymous Contact Network</h1>
+        <p>Connect with others using unknown numbers (e.g., virtual or burner phones). All interactions require mutual permission. Use responsibly—report abuse to authorities.</p>
+        
+        <form id="contactForm">
+            <label for="name">Your Alias (optional):</label>
+            <input type="text" id="name" name="name" placeholder="e.g., AnonUser123">
+            
+            <label for="number">Your Unknown Number:</label>
+            <input type="tel" id="number" name="number" placeholder="e.g., (555) 987-6543" required>
+            
+            <label for="message">Message/Request:</label>
+            <textarea id="message" name="message" rows="3" placeholder="Describe why you're connecting (e.g., support group)" required></textarea>
+            
+            <label>
+                <input type="checkbox" id="consent" required> I consent to sharing my contact info for anonymous connections and agree to use this service ethically.
+            </label>
+            
+            <button type="submit">Submit for Matching</button>
+        </form>
+        
+        <div class="contact-list">
+            <h2>Available Contacts (Mock List - Replace with Backend)</h2>
+            <div id="contacts">
+                <!-- Mock entries; in real use, fetch from database -->
+                <div class="contact-item">Alias: SupportSeeker | Number: (555) 111-2222 | Message: Looking for peer support.</div>
+                <div class="contact-item">Alias: AnonHelper | Number: (555) 333-4444 | Message: Offering anonymous advice.</div>
+            </div>
+        </div>
+        
+        <div class="disclaimer">
+            <p><strong>Disclaimer:</strong> This site promotes consent-based anonymous contact. Misuse (e.g., harassment) is illegal. We do not store data long-term; use at your own risk. For real anonymity, use VPN/Tor.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value || 'Anonymous';
+            const number = document.getElementById('number').value;
+            const message = document.getElementById('message').value;
+            const consent = document.getElementById('consent').checked;
+            
+            if (!consent) {
+                alert('You must consent to proceed.');
+                return;
+            }
+            
+            // Mock submission - in real app, send to server
+            const newContact = document.createElement('div');
+            newContact.className = 'contact-item';
+            newContact.textContent = `Alias: ${name} | Number: ${number} | Message: ${message}`;
+            document.getElementById('contacts').appendChild(newContact);
+            
+            alert('Submitted! Your contact is now in the pool for matching.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
